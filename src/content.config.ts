@@ -36,6 +36,12 @@ const stations = defineCollection({
     order: z.number().int().min(1).max(8),
     /** Distance or other short label shown on the grid card, e.g. "1,000 m". */
     metric: z.string(),
+    /** At a Glance "Work" value, e.g. "50 m (4 × 12.5 m)". Falls back to `metric` when it is a number. */
+    work: z.string().optional(),
+    /** At a Glance weight row. The label varies by station, e.g. "Weight (incl. sled)". */
+    weight: z.object({ label: z.string(), value: z.string() }).optional(),
+    /** Short note shown under the At a Glance panel. */
+    glanceNote: z.string().optional(),
     dek: z.string(),
     draft: z.boolean().default(false),
   }),

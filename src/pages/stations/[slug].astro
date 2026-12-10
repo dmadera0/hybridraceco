@@ -24,6 +24,9 @@ const { station, prev, next } = Astro.props;
 const { data } = station;
 const { Content } = await render(station);
 const num = String(data.order).padStart(2, '0');
+const work = data.work ?? (/\d/.test(data.metric) ? data.metric : undefined);
+// Divisions in a weight value are separated by " · "; each gets its own line.
+const weightLines = data.weight?.value.split(' · ') ?? [];
 
 // Articles tagged with this station's name, newest first.
 const related = (await getPublishedArticles())
@@ -44,10 +47,18 @@ const related = (await getPublishedArticles())
       <span class="facts__label eyebrow">AT A GLANCE</span>
       <dl class="facts__list">
         <div class="facts__row"><dt>Order</dt><dd class="mono">{num} / 08</dd></div>
-        {/* Only show a workload when it is a distance. Wall Balls reps stay omitted until checked. */}
-        {/\d/.test(data.metric) && <div class="facts__row"><dt>Work</dt><dd class="mono">{data.metric}</dd></div>}
+        {work && <div class="facts__row"><dt>Work</dt><dd class="mono">{work}</dd></div>}
         <div class="facts__row"><dt>Before it</dt><dd class="mono">1 km run</dd></div>
+        {data.weight && (
+          <div class="facts__row facts__row--stack">
+            <dt>{data.weight.label}</dt>
+            <dd class="mono">
+              {weightLines.map((line) => <span class="facts__line">{line}</span>)}
+            </dd>
+          </div>
+        )}
       </dl>
+      {data.glanceNote && <p class="facts__note">{data.glanceNote}</p>}
     </aside>
 
     <article class="body prose">
@@ -125,6 +136,31 @@ const related = (await getPublishedArticles())
   .facts__row dd {
     margin: 0;
     font-weight: 500;
+    text-align: right;
+  }
+
+  /* Long values (weights by division) sit under their label, one division per line. */
+  .facts__row--stack {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .facts__row--stack dd {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .facts__line {
+    display: block;
+  }
+
+  .facts__note {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--body-soft);
   }
 
   .body {
