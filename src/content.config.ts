@@ -11,6 +11,8 @@ const articles = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     dek: z.string(),
+    /** Meta, Open Graph and Twitter description. Falls back to the dek when absent. */
+    description: z.string().optional(),
     pillar: z.enum(PILLAR_SLUGS),
     tags: z.array(z.string()).default([]),
     author: z.string(),
