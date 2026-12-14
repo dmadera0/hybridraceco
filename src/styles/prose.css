@@ -99,3 +99,26 @@
   border: 0;
   border-top: var(--rule-heavy);
 }
+
+/* Tables: scroll sideways inside the body column on narrow screens instead of widening the page. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 16px 10px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--rule-hair);
+}
+
+.prose th {
+  font-weight: 700;
+  border-bottom: var(--rule-heavy);
+}

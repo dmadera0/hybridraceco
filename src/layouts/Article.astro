@@ -45,6 +45,7 @@ const html = article.rendered?.html;
 const split = html ? splitForReadNext(html) : undefined;
 
 const minutes = readTime(article.body);
+const description = data.description ?? data.dek;
 
 // 1200px JPEG for Open Graph and structured data (social sites don't all accept WebP).
 const shareImage = data.heroImage
@@ -59,7 +60,7 @@ const articleLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: data.title,
-  description: data.dek,
+  description,
   datePublished: data.publishDate.toISOString(),
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   articleSection: pillarLabel(data.pillar),
@@ -84,7 +85,7 @@ const firstTag = data.tags[0];
 
 <Base
   title={data.title}
-  description={data.dek}
+  description={description}
   current={data.pillar}
   footerDivider
   seo={{
