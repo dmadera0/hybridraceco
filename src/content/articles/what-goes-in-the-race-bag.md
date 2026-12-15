@@ -5,7 +5,8 @@ pillar: gear
 tags: []
 author: "[AUTHOR NAME]"
 publishDate: 2026-11-04
-heroAlt: "to be chosen"
+heroImage: ../../assets/images/race-bag-packed.jpg
+heroAlt: "Open dark grey backpack on a wooden bench, with black running shoes to one side and folded black tights, rolled socks and a clear zip bag of kit to the other"
 summary:
   - "Pack the night before from a list, and race in clothes and shoes you have already trained in."
   - "Chalk only helps at the sled pull and farmers carry, and using it at any other station costs 2 minutes."
