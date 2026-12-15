@@ -5,7 +5,8 @@ pillar: training
 tags: []
 author: "[AUTHOR NAME]"
 publishDate: 2026-11-06
-heroAlt: "to be chosen"
+heroImage: ../../assets/images/wall-ball-hands.jpg
+heroAlt: "Close-up of two hands gripping a black medicine ball in a gym, with a circular target painted on the wall behind"
 summary:
   - "[SUMMARY POINT 1]"
   - "[SUMMARY POINT 2]"
