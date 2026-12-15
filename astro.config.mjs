@@ -13,5 +13,9 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    // Newsletter result and unsubscribe pages are noindex, so keep them out of the sitemap too.
+    sitemap({ filter: (page) => !page.includes('/newsletter/') }),
+  ],
 });

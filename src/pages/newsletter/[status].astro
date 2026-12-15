@@ -1,0 +1,64 @@
+---
+/**
+ * Result pages for the newsletter signup. The signup endpoint (infra/newsletter) redirects here
+ * after a form post without JavaScript, a confirm click or an unsubscribe. Not indexed.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+
+const PAGES = {
+  'check-your-email': {
+    title: 'Check your inbox',
+    dek: "We've sent you an email with a link to confirm your subscription. If it isn't there in a few minutes, check your spam folder.",
+  },
+  confirmed: {
+    title: "You're subscribed",
+    dek: 'Thanks for confirming. The Weekly Split will arrive once a week: training, race news and gear, in that order.',
+  },
+  unsubscribed: {
+    title: "You've unsubscribed",
+    dek: "You won't get The Weekly Split any more. If that was a mistake, you can sign up again from any page with the signup form.",
+  },
+  problem: {
+    title: "That didn't work",
+    dek: 'The link may have expired or already been used, or something went wrong on our side. Try signing up again from the homepage.',
+  },
+} as const;
+
+type Status = keyof typeof PAGES;
+
+export function getStaticPaths() {
+  return (['check-your-email', 'confirmed', 'unsubscribed', 'problem'] as const).map((status) => ({
+    params: { status },
+  }));
+}
+
+const status = Astro.params.status as Status;
+const { title, dek } = PAGES[status];
+---
+
+<Base title={title} description={dek} seo={{ noindex: true }}>
+  <PageHead crumbs={[{ href: '/', label: 'Home' }, { label: 'Newsletter' }]} eyebrow="THE WEEKLY SPLIT" title={title} dek={dek}>
+    <nav aria-label="Sections" class="links">
+      <a href="/" class="links__item">Homepage &rarr;</a>
+      <a href="/training/" class="links__item">Training &rarr;</a>
+      <a href="/races-news/" class="links__item">Races &amp; News &rarr;</a>
+      <a href="/gear/" class="links__item">Gear &rarr;</a>
+    </nav>
+  </PageHead>
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 64px;
+  }
+
+  .links__item {
+    padding: 10px 16px;
+    border: 2px solid var(--ink);
+    font-weight: 600;
+  }
+</style>

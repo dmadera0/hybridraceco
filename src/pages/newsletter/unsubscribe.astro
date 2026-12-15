@@ -1,0 +1,54 @@
+---
+/**
+ * Unsubscribe page, linked from every newsletter email as /newsletter/unsubscribe/?token=...
+ * The token is copied from the query string into the form, which posts to the signup endpoint.
+ * It takes a button press rather than unsubscribing on page load, so link scanners in mail
+ * systems can't unsubscribe people by opening the link. Not indexed.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { NEWSLETTER_ENDPOINT } from '../../lib/site';
+
+const action = NEWSLETTER_ENDPOINT ? new URL('unsubscribe', NEWSLETTER_ENDPOINT).href : undefined;
+---
+
+<Base
+  title="Unsubscribe"
+  description="Unsubscribe from The Weekly Split newsletter."
+  seo={{ noindex: true }}
+>
+  <PageHead
+    crumbs={[{ href: '/', label: 'Home' }, { label: 'Newsletter' }]}
+    eyebrow="THE WEEKLY SPLIT"
+    title="Unsubscribe"
+    dek="Press the button to stop getting The Weekly Split. You can sign up again at any time."
+  >
+    <form method="post" action={action} class="unsub" data-unsubscribe>
+      <input type="hidden" name="token" value="" />
+      <button type="submit" class="unsub__button" disabled={!action}>Unsubscribe</button>
+    </form>
+  </PageHead>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-unsubscribe]');
+  const token = new URLSearchParams(location.search).get('token') ?? '';
+  if (form) form.querySelector<HTMLInputElement>('input[name="token"]')!.value = token;
+</script>
+
+<style>
+  .unsub {
+    padding-bottom: 64px;
+  }
+
+  .unsub__button {
+    height: 48px;
+    padding: 0 24px;
+    border: 0;
+    background: var(--ink);
+    color: var(--ground);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
