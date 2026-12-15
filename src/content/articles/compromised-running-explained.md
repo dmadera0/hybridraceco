@@ -8,7 +8,8 @@ tags:
   - Beginner
 author: "[AUTHOR NAME]"
 publishDate: 2026-11-03
-heroAlt: "athlete leaving a station and heading back onto the run lap"
+heroImage: ../../assets/images/sled-pull-legs.jpg
+heroAlt: "Close-up of an athlete's legs in dark shorts and black trainers, pulling a loaded sled by a strap along a lane on an indoor track"
 summary:
   - "Race running happens on legs that just did something else."
   - "Train the transition, not only the run."
