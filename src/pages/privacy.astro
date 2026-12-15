@@ -1,0 +1,98 @@
+---
+/**
+ * Privacy policy. Describes what the site and the newsletter signup (infra/newsletter) actually
+ * do. Keep it in step with that code. Bracketed text is a placeholder for the owner to fill in.
+ */
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+
+<Base
+  title="Privacy policy"
+  description="What Hybrid Racing Co collects when you read the site or sign up for The Weekly Split, why, and how to unsubscribe or ask for your data to be deleted."
+>
+  <PageHead
+    crumbs={[{ href: '/', label: 'Home' }, { label: 'Privacy' }]}
+    title="Privacy policy"
+    dek="What we collect, why, and how to get it removed. The short answer: only your email address, and only if you sign up for the newsletter."
+  />
+
+  <div class="container">
+    <div class="prose privacy">
+      <p class="privacy__updated mono">Last updated: [DATE]</p>
+
+      <h2>Who we are</h2>
+      <p>
+        Hybrid Racing Co is an independent publication about HYROX and hybrid racing, run by [OWNER NAME].
+        It is not affiliated with or endorsed by HYROX. For any question about this policy or your data,
+        email [CONTACT EMAIL].
+      </p>
+
+      <h2>Reading the site</h2>
+      <p>
+        We don't use analytics, advertising or tracking, and the site doesn't set cookies.
+      </p>
+      <p>
+        Two services see standard request data, such as your IP address and browser type, when you load a page.
+        The site is hosted on AWS Amplify, run by Amazon Web Services, which needs that data to deliver pages.
+        Fonts are loaded from Google Fonts, so your browser also requests font files from Google.
+      </p>
+
+      <h2>The Weekly Split newsletter</h2>
+      <p>When you sign up, we store:</p>
+      <ul>
+        <li>your email address</li>
+        <li>when you signed up, confirmed or unsubscribed</li>
+        <li>whether your subscription is pending, confirmed or unsubscribed</li>
+        <li>a random code that makes the confirm and unsubscribe links in our emails work</li>
+      </ul>
+      <p>
+        We use your email address only to send you the newsletter, and we never sell or share it.
+        Our emails don't contain tracking pixels or tracked links. We ask for your consent by sending
+        you a confirmation link, and you aren't on the list until you click it.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        If you don't confirm your subscription, your address is deleted automatically after about 30 days.
+        If you unsubscribe, we keep your address marked as unsubscribed so that we don't email you again.
+        If you want it deleted completely, email [CONTACT EMAIL].
+      </p>
+      <p>
+        Backups of the subscriber list are kept for up to 35 days, so a deleted address can stay in a
+        backup for that long before it disappears.
+      </p>
+
+      <h2>Where it is stored</h2>
+      <p>
+        The subscriber list is stored with Amazon Web Services in its US East (N. Virginia) region, and our
+        emails are sent through Amazon Simple Email Service. If you are in the UK or the EU, this means your
+        email address is stored outside the UK and the EU.
+      </p>
+
+      <h2>Your choices</h2>
+      <p>
+        Every email has an unsubscribe link. You can also ask us to show you what we hold about you, to
+        correct it, or to delete it, by emailing [CONTACT EMAIL]. If you think we have handled your data
+        badly, you can complain to the data protection authority where you live.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If we change what we collect or how we use it, we will update this page and the date at the top.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .privacy {
+    max-width: 720px;
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+
+  .privacy__updated {
+    color: var(--muted);
+  }
+</style>

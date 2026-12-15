@@ -1,4 +1,4 @@
-# HybridRaceCo
+# Hybrid Racing Co
 
 Independent content site about HYROX and hybrid racing: training, races and news, gear. The main goal is that a visitor reads another article. Newsletter signup is secondary.
 
@@ -41,6 +41,7 @@ Layout: 1240px max-width container, 24px side padding, square corners, 2px ink r
 - `/stations/<slug>/` one guide per station: SkiErg, Sled Push, Sled Pull, Burpee Broad Jumps, Rowing, Farmers Carry, Sandbag Lunges, Wall Balls
 - `/<pillar>/<slug>/` article page: breadcrumb, tag, headline, dek, byline, hero, sidebar (table of contents + short version), body, Read Next inline card, tags, Next in pillar, More like this
 - `/start-here/`, `/about/`, `/contact/`, `/privacy/`
+- `/newsletter/<status>/` and `/newsletter/unsubscribe/` signup result pages (noindex)
 
 ## Content model (article frontmatter)
 
@@ -55,7 +56,7 @@ Read time is computed from the body. Table of contents is generated from h2 head
 - SEO: unique title and description per page, canonical URLs, Open Graph tags, sitemap, RSS, Article structured data.
 - Keep the footer disclaimer: not affiliated with or endorsed by HYROX.
 - Wall Balls rep count is intentionally omitted until checked against the current rulebook.
-- Newsletter form and search are UI only until a provider is chosen. Do not wire them to anything.
+- Newsletter signup posts to the Lambda in `infra/newsletter` (DynamoDB list, welcome email with a confirm link through SES, unsubscribe link in every email). Keep `/privacy/` in step with what it stores. Search is UI only until a provider is chosen. Do not wire it to anything.
 - No analytics, trackers or third-party scripts without being asked.
 
 ## Build order

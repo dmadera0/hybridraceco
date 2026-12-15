@@ -1,8 +1,15 @@
 ---
 /**
  * The Weekly Split newsletter band. Ported from the accent <section> in design/home.html.
- * UI only: no provider is wired up yet, so the form never submits.
+ *
+ * The form posts to the signup Lambda (infra/newsletter). With JavaScript it submits in place and
+ * shows the result in the status line. Without it, the browser posts the form and the endpoint
+ * redirects to a /newsletter/ page. "company" is a honeypot that people never see or fill in.
+ * If no endpoint is configured, the form stays UI only.
  */
+import { NEWSLETTER_ENDPOINT } from '../lib/site';
+
+const action = NEWSLETTER_ENDPOINT ? new URL('subscribe', NEWSLETTER_ENDPOINT).href : undefined;
 ---
 
 <section class="newsletter" aria-labelledby="newsletter-title">
@@ -11,15 +18,67 @@
       <h2 id="newsletter-title" class="display newsletter__title">The Weekly Split</h2>
       <p class="newsletter__dek">One email a week. Training, race news and gear, in that order.</p>
     </div>
-    <form class="newsletter__form" onsubmit="return false">
+    <form
+      class="newsletter__form"
+      method="post"
+      action={action}
+      data-newsletter={action ? '' : undefined}
+      onsubmit={action ? undefined : 'return false'}
+    >
       <div class="newsletter__field">
         <label for="nl-email" class="newsletter__label mono">EMAIL</label>
-        <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" class="newsletter__input" />
+        <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="newsletter__input" />
       </div>
-      <button type="button" class="newsletter__button">Subscribe</button>
+      <div class="newsletter__trap" aria-hidden="true">
+        <label for="nl-company">Company</label>
+        <input id="nl-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type={action ? 'submit' : 'button'} class="newsletter__button">Subscribe</button>
+      <p class="newsletter__note">
+        <span class="newsletter__status" role="status" aria-live="polite"></span>
+        We only use your email to send the newsletter. <a href="/privacy/">Privacy policy</a>.
+      </p>
     </form>
   </div>
 </section>
+
+<script>
+  const MESSAGES = {
+    ok: 'Nearly done. Check your inbox for a link to confirm your subscription.',
+    invalid_email: 'That email address doesn\u2019t look right. Check it and try again.',
+    error: 'Something went wrong on our side. Please try again in a few minutes.',
+  };
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-newsletter]')) {
+    const status = form.querySelector<HTMLElement>('.newsletter__status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      status.textContent = 'Sending\u2026 ';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok) {
+          status.textContent = MESSAGES.ok + ' ';
+          form.reset();
+        } else {
+          status.textContent = (body.error === 'invalid_email' ? MESSAGES.invalid_email : MESSAGES.error) + ' ';
+        }
+      } catch {
+        status.textContent = MESSAGES.error + ' ';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
 
 <style>
   .newsletter {
@@ -91,5 +150,35 @@
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
+  }
+
+  .newsletter__button:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  .newsletter__note {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .newsletter__note a {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .newsletter__status {
+    font-weight: 700;
+  }
+
+  /* Honeypot: off screen, so people never fill it in. */
+  .newsletter__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 </style>
