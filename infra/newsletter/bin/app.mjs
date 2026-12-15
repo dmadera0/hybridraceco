@@ -3,7 +3,7 @@
  *
  * - DynamoDB table of subscribers, keyed by email, with an index on the confirm/unsubscribe token.
  *   Unconfirmed addresses expire through TTL on `expiresAt`.
- * - SES domain identity for hybridraceco.com: DKIM, a custom MAIL FROM domain (mail.) and a
+ * - SES domain identity for hybridracingco.com: DKIM, a custom MAIL FROM domain (mail.) and a
  *   DMARC record, all written to the Route 53 zone.
  * - Lambda function behind a public function URL that handles subscribe, confirm and unsubscribe.
  *
@@ -19,17 +19,25 @@ import * as route53 from 'aws-cdk-lib/aws-route53';
 import * as ses from 'aws-cdk-lib/aws-ses';
 import { fileURLToPath } from 'node:url';
 
-const DOMAIN = 'hybridraceco.com';
-const HOSTED_ZONE_ID = 'Z07932991A6STRMI1L646';
+const DOMAIN = 'hybridracingco.com';
+const HOSTED_ZONE_ID = 'Z1029573DC3QNS94QPB8';
+/** The site's first domain. It redirects to DOMAIN; its origins stay allowed for pages cached there. */
+const OLD_DOMAIN = 'hybridraceco.com';
 const SITE_URL = `https://${DOMAIN}/`;
-const FROM_ADDRESS = `HybridRaceCo <hello@${DOMAIN}>`;
-const ALLOWED_ORIGINS = [`https://${DOMAIN}`, `https://www.${DOMAIN}`, 'http://localhost:4321'];
+const FROM_ADDRESS = `Hybrid Racing Co <hello@${DOMAIN}>`;
+const ALLOWED_ORIGINS = [
+  `https://${DOMAIN}`,
+  `https://www.${DOMAIN}`,
+  `https://${OLD_DOMAIN}`,
+  `https://www.${OLD_DOMAIN}`,
+  'http://localhost:4321',
+];
 const TOKEN_INDEX = 'token-index';
 
 const app = new App();
 const stack = new Stack(app, 'HybridRaceCoNewsletter', {
   env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: 'us-east-1' },
-  description: 'The Weekly Split newsletter signup for hybridraceco.com',
+  description: 'The Weekly Split newsletter signup for hybridracingco.com',
 });
 
 const zone = route53.HostedZone.fromHostedZoneAttributes(stack, 'Zone', {

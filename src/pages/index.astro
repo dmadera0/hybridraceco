@@ -8,7 +8,7 @@ import StationGrid from '../components/StationGrid.astro';
 import PillarColumns from '../components/PillarColumns.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
 import { getImage } from 'astro:assets';
-import { SITE_DESCRIPTION } from '../lib/site';
+import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 import { PILLARS, getPublishedArticles, type Article, type Pillar } from '../lib/articles';
 
 const LATEST_COUNT = 5;
@@ -34,7 +34,7 @@ const columns = Object.fromEntries(
 ---
 
 <Base
-  title="HybridRaceCo"
+  title={SITE_NAME}
   description={SITE_DESCRIPTION}
   seo={{ image: shareImage, imageAlt: lead?.data.heroAlt }}
 >

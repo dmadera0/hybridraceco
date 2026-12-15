@@ -1,4 +1,4 @@
-# HybridRaceCo
+# Hybrid Racing Co
 
 Independent content site about HYROX and hybrid racing: training, races and news, gear. The main goal is that a visitor reads another article. Newsletter signup is secondary.
 

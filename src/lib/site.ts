@@ -1,5 +1,5 @@
 /** Site-wide constants for SEO and feeds. */
-export const SITE_NAME = 'HybridRaceCo';
+export const SITE_NAME = 'Hybrid Racing Co';
 export const SITE_DESCRIPTION =
   'Independent HYROX and hybrid racing coverage: training, races and news, gear.';
 export const SITE_LOCALE = 'en_GB';
